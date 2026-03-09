@@ -1,0 +1,154 @@
+{
+  "generations": [
+    {
+      "id": "1772991883552",
+      "platform": "linkedin",
+      "contentType": "journey_update",
+      "topic": "My Journey building AI tool as software Developer",
+      "timestamp": "2026-03-08T17:44:43.528Z"
+    },
+    {
+      "id": "1772991954266",
+      "platform": "twitter",
+      "contentType": "skill_sharing",
+      "topic": "3 things I learned building AI tools",
+      "timestamp": "2026-03-08T17:45:54.266Z"
+    },
+    {
+      "id": "1772991992957",
+      "platform": "facebook",
+      "contentType": "educational",
+      "topic": "How AI is changing software development",
+      "timestamp": "2026-03-08T17:46:32.956Z"
+    },
+    {
+      "id": "1772992121580",
+      "platform": "linkedin",
+      "contentType": "journey_update",
+      "topic": "My journey building AI tools as a GIS developer",
+      "timestamp": "2026-03-08T17:48:41.578Z"
+    },
+    {
+      "id": "1772992176974",
+      "platform": "twitter",
+      "contentType": "skill_sharing",
+      "topic": "3 things I wish I knew before learning AI",
+      "timestamp": "2026-03-08T17:49:36.973Z"
+    },
+    {
+      "id": "1772994397426",
+      "platform": "linkedin",
+      "contentType": "storytelling",
+      "topic": "Building AI tools changed my career",
+      "timestamp": "2026-03-08T18:26:37.425Z"
+    },
+    {
+      "id": "1772994504017",
+      "platform": "facebook",
+      "contentType": "journey_update",
+      "topic": "Why I love working in tech",
+      "timestamp": "2026-03-08T18:28:24.016Z"
+    },
+    {
+      "id": "1773031135456",
+      "platform": "linkedin",
+      "contentType": "skill_sharing",
+      "topic": "A tip about AI, Software Development",
+      "timestamp": "2026-03-09T04:38:55.454Z"
+    },
+    {
+      "id": "1773031137970",
+      "platform": "facebook",
+      "contentType": "skill_sharing",
+      "topic": "A tip about AI, Software Development",
+      "timestamp": "2026-03-09T04:38:57.969Z"
+    },
+    {
+      "id": "1773033764102",
+      "platform": "facebook",
+      "contentType": "profile_analysis",
+      "topic": "Profile analysis - brand_awareness",
+      "timestamp": "2026-03-09T05:22:44.100Z"
+    },
+    {
+      "id": "1773034210291",
+      "platform": "linkedin",
+      "contentType": "profile_analysis",
+      "topic": "Profile analysis - brand_awareness",
+      "timestamp": "2026-03-09T05:30:10.289Z"
+    },
+    {
+      "id": "1773034922717",
+      "platform": "facebook",
+      "contentType": "profile_analysis",
+      "topic": "Profile analysis - brand_awareness",
+      "timestamp": "2026-03-09T05:42:02.715Z"
+    },
+    {
+      "id": "1773035239971",
+      "platform": "facebook",
+      "contentType": "profile_analysis",
+      "topic": "Profile analysis - brand_awareness",
+      "timestamp": "2026-03-09T05:47:19.970Z"
+    },
+    {
+      "id": "1773035640400",
+      "platform": "linkedin",
+      "contentType": "profile_analysis",
+      "topic": "Profile analysis - brand_awareness",
+      "timestamp": "2026-03-09T05:54:00.399Z"
+    },
+    {
+      "id": "1773038639955",
+      "platform": "linkedin",
+      "contentType": "educational",
+      "topic": "Genrative AI VS Agentic AI",
+      "timestamp": "2026-03-09T06:43:59.953Z"
+    },
+    {
+      "id": "1773038817064",
+      "platform": "facebook",
+      "contentType": "skill_sharing",
+      "topic": "Genrative AI vs Agentic AI",
+      "timestamp": "2026-03-09T06:46:57.063Z"
+    },
+    {
+      "id": "1773039517254",
+      "platform": "linkedin",
+      "contentType": "skill_sharing",
+      "topic": "N8N vs Make.com",
+      "timestamp": "2026-03-09T06:58:37.253Z"
+    },
+    {
+      "id": "1773041558212",
+      "platform": "linkedin",
+      "contentType": "skill_sharing",
+      "topic": "What is AI Automation",
+      "timestamp": "2026-03-09T07:32:38.211Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": "1773031134440",
+      "platform": "linkedin",
+      "contentPreview": "Building AI tools was the catalyst that transformed my career from a ordinary software developer to ",
+      "status": "sent",
+      "timestamp": "2026-03-09T04:38:54.408Z"
+    },
+    {
+      "id": "1773031137392",
+      "platform": "linkedin",
+      "contentPreview": "What if I told you that a single line of code can make all the difference in the performance of your",
+      "status": "sent",
+      "timestamp": "2026-03-09T04:38:57.390Z"
+    },
+    {
+      "id": "1773031137989",
+      "platform": "facebook",
+      "contentPreview": "Ever struggled to debug your code and felt like you're stuck in an endless loop? I've been there too",
+      "status": "sent",
+      "timestamp": "2026-03-09T04:38:57.978Z"
+    }
+  ],
+  "createdAt": "2026-03-08T17:44:43.528Z"
+}

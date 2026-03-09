@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoSocial AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ -->
+  <!--         HEADER                  -->
+  <!-- ═══════════════════════════════ -->
+  <div class="header">
+    <div class="header-left">
+      <span class="logo">🤖</span>
+      <div>
+        <h1 class="app-title">AutoSocial AI</h1>
+        <p class="app-subtitle">Powered by Groq AI</p>
+      </div>
+    </div>
+    <div class="status-dot" id="statusDot" title="Backend Status"></div>
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--    NAV TABS — ROW 1 (4 tabs)    -->
+  <!-- ═══════════════════════════════ -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="dashboard">
+      📊 Dash
+    </button>
+    <button class="tab-btn" data-tab="generator">
+      ✍️ Generate
+    </button>
+    <button class="tab-btn" data-tab="scheduler">
+      📅 Schedule
+    </button>
+    <button class="tab-btn" data-tab="settings">
+      ⚙️ Settings
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--    NAV TABS — ROW 2 (4 tabs)    -->
+  <!-- ═══════════════════════════════ -->
+  <div class="nav-tabs nav-tabs-row2">
+    <button class="tab-btn" data-tab="image">
+      🎨 Image
+    </button>
+    <button class="tab-btn" data-tab="analyzer">
+      🔍 Analyze
+    </button>
+    <button class="tab-btn" data-tab="hashtag">
+      # Hashtags
+    </button>
+    <button class="tab-btn" data-tab="automode">
+      🚀 Auto
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 1 — DASHBOARD           -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content active" id="tab-dashboard">
+
+    <div class="section-title">Connected Platforms</div>
+
+    <div class="platform-list">
+
+      <div class="platform-item" id="platform-linkedin">
+        <div class="platform-left">
+          <span class="platform-icon">💼</span>
+          <span class="platform-name">LinkedIn</span>
+        </div>
+        <span class="badge badge-disconnected" id="badge-linkedin">
+          Disconnected
+        </span>
+      </div>
+
+      <div class="platform-item" id="platform-twitter">
+        <div class="platform-left">
+          <span class="platform-icon">🐦</span>
+          <span class="platform-name">Twitter / X</span>
+        </div>
+        <span class="badge badge-disconnected" id="badge-twitter">
+          Disconnected
+        </span>
+      </div>
+
+      <div class="platform-item" id="platform-facebook">
+        <div class="platform-left">
+          <span class="platform-icon">👥</span>
+          <span class="platform-name">Facebook</span>
+        </div>
+        <span class="badge badge-disconnected" id="badge-facebook">
+          Disconnected
+        </span>
+      </div>
+
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">
+      Today's Stats
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-posts">0</div>
+        <div class="stat-label">Posts Sent</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-scheduled">0</div>
+        <div class="stat-label">Scheduled</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-generated">0</div>
+        <div class="stat-label">Generated</div>
+      </div>
+    </div>
+
+    <div class="auto-mode-bar">
+      <div class="auto-mode-left">
+        <span>🚀</span>
+        <div>
+          <div class="auto-mode-title">Auto Mode</div>
+          <div class="auto-mode-sub">Post automatically daily</div>
+        </div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="autoModeToggle" />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 2 — AI GENERATOR        -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-generator">
+
+    <div class="section-title">AI Post Generator</div>
+
+    <div class="form-group">
+      <label class="form-label">Topic / Idea</label>
+      <input
+        type="text"
+        class="form-input"
+        id="postTopic"
+        placeholder="e.g. My journey learning AI development"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Platform</label>
+      <select class="form-select" id="postPlatform">
+        <option value="linkedin">💼 LinkedIn</option>
+        <option value="twitter">🐦 Twitter / X</option>
+        <option value="facebook">👥 Facebook</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Content Type</label>
+      <select class="form-select" id="contentType">
+        <option value="skill_sharing">💡 Skill Sharing</option>
+        <option value="journey_update">🚀 Journey Update</option>
+        <option value="industry_trend">📈 Industry Trend</option>
+        <option value="storytelling">📖 Storytelling</option>
+        <option value="educational">🎓 Educational</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" id="generateBtn">
+      ✨ Generate with AI
+    </button>
+
+    <div class="output-box" id="outputBox" style="display:none;">
+      <div class="output-header">
+        <span class="output-title">Generated Post</span>
+        <button class="btn-copy" id="copyBtn">📋 Copy</button>
+      </div>
+      <div class="output-text" id="outputText"></div>
+      <div class="output-actions">
+        <button class="btn btn-success" id="postNowBtn">
+          🚀 Post Now
+        </button>
+        <button class="btn btn-outline" id="scheduleFromGenBtn">
+          📅 Schedule
+        </button>
+        <button class="btn btn-outline" id="regenerateBtn">
+          🔄 Regenerate
+        </button>
+      </div>
+    </div>
+
+    <div class="loading" id="loadingSpinner" style="display:none;">
+      <div class="spinner"></div>
+      <p>AI is generating your post...</p>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 3 — SCHEDULER           -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-scheduler">
+
+    <div class="section-title">Schedule a Post</div>
+
+    <div class="form-group">
+      <label class="form-label">Post Content</label>
+      <textarea
+        class="form-textarea"
+        id="scheduleContent"
+        placeholder="Paste or type your post here..."
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Platform</label>
+      <select class="form-select" id="schedulePlatform">
+        <option value="linkedin">💼 LinkedIn</option>
+        <option value="twitter">🐦 Twitter / X</option>
+        <option value="facebook">👥 Facebook</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Schedule Date & Time</label>
+      <input
+        type="datetime-local"
+        class="form-input"
+        id="scheduleDateTime"
+      />
+    </div>
+
+    <button class="btn btn-primary" id="scheduleBtn">
+      📅 Schedule Post
+    </button>
+
+    <div class="section-title" style="margin-top:16px;">
+      Upcoming Posts
+    </div>
+    <div class="scheduled-list" id="scheduledList">
+      <div class="empty-state">No scheduled posts yet</div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 4 — SETTINGS            -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-settings">
+
+    <div class="section-title">API Configuration</div>
+
+    <div class="form-group">
+      <label class="form-label">Groq API Key</label>
+      <input
+        type="password"
+        class="form-input"
+        id="groqApiKey"
+        placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxx"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Backend URL</label>
+      <input
+        type="text"
+        class="form-input"
+        id="backendUrl"
+        placeholder="http://localhost:3000"
+        value="http://localhost:3000"
+      />
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">
+      Social Media Profiles
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">LinkedIn Profile URL</label>
+      <input
+        type="text"
+        class="form-input"
+        id="linkedinUrl"
+        placeholder="https://linkedin.com/in/yourprofile"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Twitter / X Handle</label>
+      <input
+        type="text"
+        class="form-input"
+        id="twitterHandle"
+        placeholder="@yourhandle"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Facebook Profile URL</label>
+      <input
+        type="text"
+        class="form-input"
+        id="facebookUrl"
+        placeholder="https://facebook.com/yourprofile"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Name / Brand</label>
+      <input
+        type="text"
+        class="form-input"
+        id="userName"
+        placeholder="e.g. Faiz - Zentic Studio"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Niche / Industry</label>
+      <input
+        type="text"
+        class="form-input"
+        id="userNiche"
+        placeholder="e.g. AI, Software Development, GIS"
+      />
+    </div>
+
+    <button class="btn btn-primary" id="saveSettingsBtn">
+      💾 Save Settings
+    </button>
+
+    <button class="btn btn-outline" id="testConnectionBtn"
+      style="margin-top:8px;">
+      🔌 Test Backend Connection
+    </button>
+
+    <div class="toast" id="toast" style="display:none;"></div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 5 — IMAGE GENERATOR     -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-image">
+
+    <div class="section-title">AI Image Generator</div>
+
+    <div class="form-group">
+      <label class="form-label">Image Topic / Description</label>
+      <input
+        type="text"
+        class="form-input"
+        id="imageTopic"
+        placeholder="e.g. Professional developer working with AI"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Platform Size</label>
+      <select class="form-select" id="imagePlatform">
+        <option value="linkedin">💼 LinkedIn (1200x627)</option>
+        <option value="twitter">🐦 Twitter (1200x675)</option>
+        <option value="facebook">👥 Facebook (1200x630)</option>
+        <option value="square">⬛ Square (1080x1080)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Visual Style</label>
+      <select class="form-select" id="imageStyle">
+        <option value="professional">💼 Professional & Clean</option>
+        <option value="creative">🎨 Creative & Colorful</option>
+        <option value="minimal">⬜ Minimal & Modern</option>
+        <option value="tech">💻 Tech & Futuristic</option>
+        <option value="nature">🌿 Nature & Calm</option>
+        <option value="abstract">🔮 Abstract & Artistic</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">AI Engine</label>
+      <select class="form-select" id="imageEngine">
+        <option value="pollinations">
+          🌸 Pollinations.AI (Free, No Key)
+        </option>
+        <option value="huggingface">
+          🤗 Hugging Face (Free, Key Required)
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group" id="hfKeyGroup" style="display:none;">
+      <label class="form-label">Hugging Face API Key</label>
+      <input
+        type="password"
+        class="form-input"
+        id="hfApiKey"
+        placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxx"
+      />
+      <div style="font-size:10px; color:#888; margin-top:4px;">
+        Get free key at huggingface.co/settings/tokens
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="generateImageBtn">
+      ✨ Generate Image
+    </button>
+
+    <div class="image-loading" id="imageLoading" style="display:none;">
+      <div class="image-spinner"></div>
+      <p class="image-loading-text">Generating your image...</p>
+      <p class="image-loading-sub">This may take 10-30 seconds</p>
+    </div>
+
+    <div class="image-preview-box" id="imagePreviewBox"
+      style="display:none;">
+      <div class="image-preview-header">
+        <span class="output-title">Generated Image</span>
+        <span class="image-engine-badge" id="imageEngineBadge">
+          Pollinations.AI
+        </span>
+      </div>
+      <div class="image-container">
+        <img
+          id="generatedImage"
+          src=""
+          alt="Generated Image"
+          class="generated-img"
+        />
+      </div>
+      <div class="image-meta" id="imageMeta"></div>
+      <div class="image-actions">
+        <button class="btn btn-success" id="downloadImageBtn">
+          ⬇️ Download
+        </button>
+        <button class="btn btn-outline" id="regenerateImageBtn">
+          🔄 Regenerate
+        </button>
+        <button class="btn btn-outline" id="copyPromptBtn">
+          📋 Copy Prompt
+        </button>
+      </div>
+    </div>
+
+    <div class="image-error" id="imageError" style="display:none;">
+      <span id="imageErrorText"></span>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 6 — PROFILE ANALYZER    -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-analyzer">
+
+    <div class="section-title">Profile Analyzer</div>
+
+    <div class="form-group">
+      <label class="form-label">Platform to Analyze</label>
+      <select class="form-select" id="analyzePlatform">
+        <option value="linkedin">💼 LinkedIn</option>
+        <option value="twitter">🐦 Twitter / X</option>
+        <option value="facebook">👥 Facebook</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Profile URL</label>
+      <input
+        type="text"
+        class="form-input"
+        id="analyzeProfileUrl"
+        placeholder="https://linkedin.com/in/yourprofile"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        Your Bio / What You Do
+        <span style="color:#555577; font-weight:400;">
+          (helps AI understand you better)
+        </span>
+      </label>
+      <textarea
+        class="form-textarea"
+        id="analyzeBio"
+        placeholder="e.g. GIS Developer & AI enthusiast at Zentic Studio"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Niche / Industry</label>
+      <input
+        type="text"
+        class="form-input"
+        id="analyzeNiche"
+        placeholder="e.g. GIS, AI, Software Development"
+      />
+    </div>
+
+    <!-- LinkedIn Extras -->
+    <div class="form-group" id="linkedinExtras">
+      <label class="form-label">LinkedIn Specific Details</label>
+      <input
+        type="text"
+        class="form-input"
+        id="linkedinConnections"
+        placeholder="Connections count (e.g. 500+, 1200)"
+        style="margin-bottom:6px;"
+      />
+      <input
+        type="text"
+        class="form-input"
+        id="linkedinHeadline"
+        placeholder="Your current headline"
+      />
+    </div>
+
+    <!-- Twitter Extras -->
+    <div class="form-group" id="twitterExtras" style="display:none;">
+      <label class="form-label">Twitter / X Specific Details</label>
+      <input
+        type="text"
+        class="form-input"
+        id="twitterFollowers"
+        placeholder="Follower count (e.g. 240)"
+        style="margin-bottom:6px;"
+      />
+      <input
+        type="text"
+        class="form-input"
+        id="twitterFrequency"
+        placeholder="How often do you tweet? (e.g. once a week)"
+      />
+    </div>
+
+    <!-- Facebook Extras -->
+    <div class="form-group" id="facebookExtras" style="display:none;">
+      <label class="form-label">Facebook Specific Details</label>
+      <input
+        type="text"
+        class="form-input"
+        id="facebookFollowers"
+        placeholder="Page/Profile followers count"
+        style="margin-bottom:6px;"
+      />
+      <input
+        type="text"
+        class="form-input"
+        id="facebookPostFreq"
+        placeholder="How often do you post? (e.g. rarely)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Goal on This Platform</label>
+      <select class="form-select" id="analyzeGoal">
+        <option value="brand_awareness">📣 Build Personal Brand</option>
+        <option value="lead_generation">🎯 Generate Leads / Clients</option>
+        <option value="thought_leadership">🧠 Become Thought Leader</option>
+        <option value="networking">🤝 Grow My Network</option>
+        <option value="job_opportunities">💼 Attract Job Opportunities</option>
+        <option value="community">👥 Build a Community</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" id="analyzeBtn">
+      🔍 Analyze My Profile
+    </button>
+
+    <div class="analyze-loading" id="analyzeLoading"
+      style="display:none;">
+      <div class="analyze-steps" id="analyzeSteps">
+        <div class="analyze-step active" id="step1">
+          <span class="step-dot">●</span>
+          Reading your profile...
+        </div>
+        <div class="analyze-step" id="step2">
+          <span class="step-dot">●</span>
+          Analyzing audience...
+        </div>
+        <div class="analyze-step" id="step3">
+          <span class="step-dot">●</span>
+          Finding opportunities...
+        </div>
+        <div class="analyze-step" id="step4">
+          <span class="step-dot">●</span>
+          Building your strategy...
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-results" id="analysisResults"
+      style="display:none;">
+
+      <div class="score-card">
+        <div class="score-left">
+          <div class="score-label">Profile Score</div>
+          <div class="score-number" id="profileScore">0</div>
+          <div class="score-out">out of 100</div>
+        </div>
+        <div class="score-right">
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <div class="score-verdict" id="scoreVerdict"></div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">👥 Your Audience</div>
+        <div class="result-content" id="audienceResult"></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">🏛️ Your 5 Content Pillars</div>
+        <div class="pillars-grid" id="pillarsResult"></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">⚠️ Areas to Improve</div>
+        <div class="result-content warning-content"
+          id="weaknessResult"></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">🚀 Quick Wins (Do These First)</div>
+        <div class="result-content success-content"
+          id="quickWinsResult"></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">⏰ Best Times to Post</div>
+        <div class="times-grid" id="timesResult"></div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">📋 Your Content Strategy</div>
+        <div class="result-content strategy-content"
+          id="strategyResult"></div>
+      </div>
+
+      <div class="analyzer-actions">
+        <button class="btn btn-primary" id="applyStrategyBtn">
+          ✅ Apply to Auto Mode
+        </button>
+        <button class="btn btn-outline" id="reanalyzeBtn">
+          🔄 Re-analyze
+        </button>
+        <button class="btn btn-outline" id="copyStrategyBtn">
+          📋 Copy Strategy
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 7 — HASHTAG OPTIMIZER   -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-hashtag">
+
+    <div class="section-title">Hashtag Optimizer</div>
+
+    <div class="form-group">
+      <label class="form-label">Your Post Content</label>
+      <textarea
+        class="form-textarea"
+        id="hashtagPostContent"
+        placeholder="Paste your post here and AI will find the perfect hashtags..."
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Platform</label>
+      <select class="form-select" id="hashtagPlatform">
+        <option value="linkedin">💼 LinkedIn (3-5 hashtags)</option>
+        <option value="twitter">🐦 Twitter (2-3 hashtags)</option>
+        <option value="facebook">👥 Facebook (2-4 hashtags)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Niche</label>
+      <input
+        type="text"
+        class="form-input"
+        id="hashtagNiche"
+        placeholder="e.g. GIS, AI, Software Development"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Brand Name (for branded hashtag)</label>
+      <input
+        type="text"
+        class="form-input"
+        id="hashtagBrand"
+        placeholder="e.g. ZenticStudio"
+      />
+    </div>
+
+    <button class="btn btn-primary" id="optimizeHashtagsBtn">
+      # Find Best Hashtags
+    </button>
+
+    <div class="hashtag-loading" id="hashtagLoading"
+      style="display:none;">
+      <div class="spinner"></div>
+      <p>AI is analyzing your post...</p>
+    </div>
+
+    <div class="hashtag-results" id="hashtagResults"
+      style="display:none;">
+
+      <div class="hashtag-stats-bar">
+        <div class="hashtag-stat">
+          <span class="hashtag-stat-num" id="totalHashtagCount">0</span>
+          <span class="hashtag-stat-label">Total</span>
+        </div>
+        <div class="hashtag-stat">
+          <span class="hashtag-stat-num" id="estimatedReach">0</span>
+          <span class="hashtag-stat-label">Est. Reach</span>
+        </div>
+        <div class="hashtag-stat">
+          <span class="hashtag-stat-num" id="hashtagScore">0</span>
+          <span class="hashtag-stat-label">Score</span>
+        </div>
+      </div>
+
+      <div class="hashtag-group" id="trendingGroup">
+        <div class="hashtag-group-title">
+          🔥 Trending
+          <span class="hashtag-group-count" id="trendingCount">0</span>
+        </div>
+        <div class="hashtag-chips" id="trendingChips"></div>
+      </div>
+
+      <div class="hashtag-group" id="nicheGroup">
+        <div class="hashtag-group-title">
+          🎯 Niche
+          <span class="hashtag-group-count" id="nicheCount">0</span>
+        </div>
+        <div class="hashtag-chips" id="nicheChips"></div>
+      </div>
+
+      <div class="hashtag-group" id="brandedGroup">
+        <div class="hashtag-group-title">
+          💼 Branded
+          <span class="hashtag-group-count" id="brandedCount">0</span>
+        </div>
+        <div class="hashtag-chips" id="brandedChips"></div>
+      </div>
+
+      <div class="selected-hashtags-box">
+        <div class="selected-hashtags-title">
+          Selected Hashtags
+          <span id="selectedCount" style="color:#6c63ff;">
+            (0 selected)
+          </span>
+        </div>
+        <div class="selected-hashtags-preview"
+          id="selectedHashtagsPreview">
+          Click hashtags above to select them
+        </div>
+      </div>
+
+      <div class="platform-recommendation"
+        id="platformRecommendation"></div>
+
+      <div class="hashtag-actions">
+        <button class="btn btn-success" id="copyHashtagsBtn">
+          📋 Copy Selected
+        </button>
+        <button class="btn btn-primary" id="addToPostBtn">
+          ➕ Add to Post
+        </button>
+        <button class="btn btn-outline" id="selectAllHashtagsBtn">
+          ✅ Select All
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--     TAB 8 — AUTO MODE DASHBOARD -->
+  <!-- ═══════════════════════════════ -->
+  <div class="tab-content" id="tab-automode">
+
+    <div class="auto-hero-card" id="autoHeroCard">
+      <div class="auto-hero-top">
+        <div class="auto-hero-left">
+          <div class="auto-status-indicator" id="autoStatusIndicator">
+            <span class="auto-status-dot" id="autoStatusDot"></span>
+            <span class="auto-status-text" id="autoStatusText">
+              INACTIVE
+            </span>
+          </div>
+          <div class="auto-hero-title">Auto Mode</div>
+          <div class="auto-next-post" id="autoNextPost">
+            Configure below to activate
+          </div>
+        </div>
+        <div class="auto-hero-right">
+          <label class="toggle-switch">
+            <input type="checkbox" id="autoDashToggle"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="auto-progress-bar">
+        <div class="auto-progress-fill" id="autoProgressFill"
+          style="width:0%"></div>
+      </div>
+      <div class="auto-progress-label" id="autoProgressLabel">
+        Set up Auto Mode to start
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:14px;">
+      Configuration
+    </div>
+
+    <div class="auto-config-grid">
+      <div class="form-group">
+        <label class="form-label">Posts Per Day</label>
+        <select class="form-select" id="autoPostsPerDay">
+          <option value="1">1 post/day</option>
+          <option value="2">2 posts/day</option>
+          <option value="3" selected>3 posts/day</option>
+          <option value="5">5 posts/day</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Content Mix</label>
+        <select class="form-select" id="autoContentMix">
+          <option value="balanced">⚖️ Balanced Mix</option>
+          <option value="educational">🎓 Educational Focus</option>
+          <option value="storytelling">📖 Story Focus</option>
+          <option value="trending">📈 Trending Focus</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Auto-Post To</label>
+      <div class="auto-platform-checks">
+        <label class="auto-check-item" id="autoLinkedinCheck">
+          <input type="checkbox" id="autoLinkedin" checked/>
+          <span class="auto-check-box"></span>
+          💼 LinkedIn
+        </label>
+        <label class="auto-check-item" id="autoTwitterCheck">
+          <input type="checkbox" id="autoTwitter" checked/>
+          <span class="auto-check-box"></span>
+          🐦 Twitter
+        </label>
+        <label class="auto-check-item" id="autoFacebookCheck">
+          <input type="checkbox" id="autoFacebook" checked/>
+          <span class="auto-check-box"></span>
+          👥 Facebook
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Posting Mode</label>
+      <select class="form-select" id="autoApprovalMode">
+        <option value="review">
+          👁️ Review Before Posting (Recommended)
+        </option>
+        <option value="auto">
+          🤖 Fully Automatic (No Review)
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Today's Topic Focus</label>
+      <input
+        type="text"
+        class="form-input"
+        id="autoTopicFocus"
+        placeholder="Leave blank for AI to decide (recommended)"
+      />
+    </div>
+
+    <button class="btn btn-primary" id="saveAutoConfigBtn">
+      💾 Save Configuration
+    </button>
+
+    <div class="section-title" style="margin-top:16px;">
+      Today's Post Queue
+    </div>
+
+    <div class="auto-queue-list" id="autoQueueList">
+      <div class="empty-state">
+        Activate Auto Mode to see today's queue
+      </div>
+    </div>
+
+    <button class="btn btn-success" id="runAutoNowBtn"
+      style="margin-top:12px;">
+      ▶️ Generate & Queue Posts Now
+    </button>
+
+    <div class="section-title" style="margin-top:16px;">
+      This Week's Performance
+    </div>
+
+    <div class="auto-weekly-stats">
+      <div class="weekly-stat-card">
+        <div class="weekly-stat-icon">📝</div>
+        <div class="weekly-stat-num" id="weeklyPosts">0</div>
+        <div class="weekly-stat-label">Posts</div>
+      </div>
+      <div class="weekly-stat-card">
+        <div class="weekly-stat-icon">🎨</div>
+        <div class="weekly-stat-num" id="weeklyImages">0</div>
+        <div class="weekly-stat-label">Images</div>
+      </div>
+      <div class="weekly-stat-card">
+        <div class="weekly-stat-icon">📅</div>
+        <div class="weekly-stat-num" id="weeklyScheduled">0</div>
+        <div class="weekly-stat-label">Scheduled</div>
+      </div>
+      <div class="weekly-stat-card">
+        <div class="weekly-stat-icon">🤖</div>
+        <div class="weekly-stat-num" id="weeklyGenerated">0</div>
+        <div class="weekly-stat-label">Generated</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">
+      Activity Log
+    </div>
+
+    <div class="activity-log" id="activityLog">
+      <div class="empty-state">No activity yet</div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ -->
+  <!--         FOOTER                  -->
+  <!-- ═══════════════════════════════ -->
+  <div class="footer">
+    AutoSocial AI v2.0 &nbsp;|&nbsp; Zentic Studio
+  </div>
+
+  <script type="module" src="imageGenerator.js"></script>
+  <script type="module" src="profileAnalyzer.js"></script>
+  <script type="module" src="hashtagOptimizer.js"></script>
+  <script type="module" src="popup.js"></script>
+
+</body>
+</html>
